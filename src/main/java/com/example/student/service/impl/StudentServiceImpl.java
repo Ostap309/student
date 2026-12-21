@@ -7,11 +7,14 @@ import com.example.student.model.Student;
 import com.example.student.repository.StudentRepository;
 import com.example.student.service.StudentService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.MessageFormat;
+import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class StudentServiceImpl implements StudentService {
@@ -21,34 +24,52 @@ public class StudentServiceImpl implements StudentService {
     @Transactional
     @Override
     public StudentResponse save(StudentRequest studentRequest) {
+        log.info("Сохранение студента: {} {}", studentRequest.getName(), studentRequest.getSurname());
+        Student student = studentMapper.requestToStudent(studentRequest);
+        log.debug("Запрос преобразован в студента с id={}", student.getId());
         return studentMapper.studentToResponse(
-                studentRepository.save(studentMapper.requestToStudent(studentRequest)));
+                studentRepository.save(student));
     }
 
     @Transactional(readOnly = true)
     @Override
     public StudentFullResponse findById(Long id) {
-        return studentMapper.studentToFullResponse(getStudentById(id));
+        log.info("Производится поиск студента с id={}", id);
+        Student student = getStudentById(id);
+        log.debug("Найден студент с id={}", id);
+        return studentMapper.studentToFullResponse(student);
     }
 
     @Transactional(readOnly = true)
     @Override
     public StudentResponseList findAll() {
-        return studentMapper.studentListToStudentResponseList(studentRepository.findAll());
+        log.info("Производится поиск всех студентов");
+        List<Student> students = studentRepository.findAll();
+        log.debug("Список студенов сформирован");
+        return studentMapper.studentListToStudentResponseList(students);
     }
 
     @Transactional
     @Override
     public StudentResponse update(Long id, StudentUpdateRequest request) {
+        log.info("Производится обновление данных по id={}", id);
         Student existedStudent = getStudentById(id);
-        if(request.getPhoneNumber() != null) existedStudent.setPhoneNumber(request.getPhoneNumber());
-        if(request.getEmail() != null) existedStudent.setEmail(request.getEmail());
+        if(request.getPhoneNumber() != null) {
+            existedStudent.setPhoneNumber(request.getPhoneNumber());
+            log.trace("id={} | Вставлен новый номер телефона", id);
+        }
+        if(request.getEmail() != null) {
+            existedStudent.setEmail(request.getEmail());
+            log.trace("id={} | Вставлен новый адрес электронной почты", id);
+        }
         return studentMapper.studentToResponse(studentRepository.save(existedStudent));
     }
 
     @Override
     public void deleteById(Long id) {
+        log.warn("Удаление студента с id={}", id);
         studentRepository.deleteById(id);
+        log.debug("Студент с id={} был удалён", id);
     }
 
     private Student getStudentById(Long id) {

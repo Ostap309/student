@@ -19,6 +19,9 @@ spring:
 
 logging:
   level:
+    root: INFO
+    com.example.student: INFO
+    org.springframework.security: WARN
     org.hibernate.SQL: DEBUG
     org.hibernate.orm.jdbc.bind: TRACE
     org.hibernate.tool.schema: DEBUG
