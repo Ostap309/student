@@ -7,7 +7,7 @@ spring:
   application:
     name: student
   jpa:
-    hibernate.ddl-auto: update
+    hibernate.ddl-auto: validate
   datasource:
     url: jdbc:postgresql://localhost:5432/students_db
     username: postgres
@@ -16,3 +16,9 @@ spring:
       schema: students_schema
       connection-init-sql: CREATE SCHEMA IF NOT EXISTS students_schema;
       connection-timeout: 10000
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.hibernate.tool.schema: DEBUG
