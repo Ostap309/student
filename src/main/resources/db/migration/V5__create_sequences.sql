@@ -1,0 +1,9 @@
+CREATE SEQUENCE IF NOT EXISTS students_schema.students_seq
+    START WITH 1
+    INCREMENT BY 1
+    MINVALUE 1;
+
+CREATE SEQUENCE IF NOT EXISTS students_schema.users_seq
+    START WITH 1
+    INCREMENT BY 1
+    MINVALUE 1;
