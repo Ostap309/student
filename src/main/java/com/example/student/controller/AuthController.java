@@ -4,6 +4,7 @@ import com.example.student.dto.AuthResponse;
 import com.example.student.dto.LoginRequest;
 import com.example.student.model.Role;
 import com.example.student.security.JwtService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Tag(name = "Аутентификация", description = "Регистрация и вход")
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor

@@ -5,12 +5,14 @@ import com.example.student.dto.user.UserResponse;
 import com.example.student.dto.user.UserResponseList;
 import com.example.student.mapper.UserMapper;
 import com.example.student.service.UserService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = "Таблица пользователей", description = "Управление данными о пользователях")
 @RestController
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
